@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123d87" />
+  <title>Histora: Malaysia Melody</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="animated-bg" aria-hidden="true">
+      <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span>
+      <span class="note note-1">♪</span><span class="note note-2">♫</span><span class="note note-3">♩</span>
+      <span class="star star-1">✦</span><span class="star star-2">✧</span><span class="star star-3">✦</span>
+    </div>
+
+    <header class="topbar">
+      <button id="homeBtn" class="icon-btn" aria-label="Kembali ke menu utama">⌂</button>
+      <div class="brand-mini">
+        <img src="assets/histora-logo.png" alt="Logo Histora" />
+        <span>Malaysia Melody</span>
+      </div>
+      <button id="soundBtn" class="icon-btn" aria-label="Hidupkan atau matikan bunyi">🔊</button>
+    </header>
+
+    <main>
+      <section id="loadingScreen" class="screen active center-screen">
+        <img class="loading-logo" src="assets/histora-logo.png" alt="Histora" />
+        <h1>Menyusun Melodi Sejarah...</h1>
+        <div class="loading-piano" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="progress"><span id="loadingBar"></span></div>
+        <p id="loadingText">0%</p>
+      </section>
+
+      <section id="menuScreen" class="screen center-screen">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Sejarah KSSR Tahun 6 • Tajuk 1</span>
+            <h1>MALAYSIA <span>MELODY</span></h1>
+            <h2>Irama Pembentukan Malaysia</h2>
+            <p>Mainkan not, jawab cabaran dan pulihkan garis masa sejarah Malaysia.</p>
+            <div class="menu-actions">
+              <button id="startBtn" class="btn btn-primary btn-big">▶ Mula Bermain</button>
+              <button id="howBtn" class="btn btn-secondary">Cara Bermain</button>
+              <button id="collectionBtn" class="btn btn-secondary">Koleksi Sejarah</button>
+            </div>
+          </div>
+          <div class="hero-mascot">
+            <div class="mascot-glow"></div>
+            <img src="assets/quillo-happy.png" alt="Quillo, maskot Histora" />
+            <div class="speech">Hai! Saya Quillo. Mari mainkan melodi sejarah!</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="profileScreen" class="screen center-screen">
+        <div class="panel narrow">
+          <img class="panel-mascot" src="assets/quillo-inspired.png" alt="Quillo berfikir" />
+          <h1>Siapakah Penjaga Melodi Hari Ini?</h1>
+          <label for="playerName">Nama pemain</label>
+          <input id="playerName" maxlength="20" placeholder="Masukkan nama anda" autocomplete="off" />
+          <p id="nameError" class="error" aria-live="polite"></p>
+          <h3>Pilih tahap kesukaran</h3>
+          <div class="difficulty-grid">
+            <button class="difficulty active" data-difficulty="easy"><b>Mudah</b><span>Perlahan • 5 hati</span></button>
+            <button class="difficulty" data-difficulty="normal"><b>Sederhana</b><span>Seimbang • 4 hati</span></button>
+            <button class="difficulty" data-difficulty="hard"><b>Pakar Muda</b><span>Pantas • 3 hati</span></button>
+          </div>
+          <button id="beginBtn" class="btn btn-primary btn-big">Mulakan Misi</button>
+        </div>
+      </section>
+
+      <section id="levelScreen" class="screen">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Perjalanan 1961–1963</span>
+            <h1>Pilih Melodi Sejarah</h1>
+          </div>
+          <div class="player-chip">Penjaga: <b id="mapPlayer">Pemain</b></div>
+        </div>
+        <div id="levelMap" class="level-map"></div>
+      </section>
+
+      <section id="tutorialScreen" class="screen center-screen">
+        <div class="panel tutorial-panel">
+          <div class="tutorial-left">
+            <img src="assets/quillo-happy.png" alt="Quillo memberi panduan" />
+          </div>
+          <div>
+            <span class="eyebrow">Tutorial Ringkas</span>
+            <h1>Cara Bermain</h1>
+            <ol class="tutorial-list">
+              <li>Tekan <b>D, F, J, K</b> atau sentuh lorong apabila jubin tiba di garisan bercahaya.</li>
+              <li>Kutip jubin sejarah dan jubin emas untuk bonus.</li>
+              <li>Kekalkan kombo bagi mengaktifkan <b>Tenaga Sejarah</b>.</li>
+              <li>Jawab kuiz untuk membuka melodi seterusnya.</li>
+            </ol>
+            <div class="demo-keys">
+              <span>D</span><span>F</span><span>J</span><span>K</span>
+            </div>
+            <button id="tutorialStartBtn" class="btn btn-primary btn-big">Saya Bersedia!</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen">
+        <div class="hud">
+          <div class="hud-item"><span>Tahap</span><b id="hudLevel">1</b></div>
+          <div class="hud-item"><span>Skor</span><b id="hudScore">0</b></div>
+          <div class="hud-item"><span>Kombo</span><b id="hudCombo">0</b></div>
+          <div class="hud-item"><span>Ketepatan</span><b id="hudAccuracy">100%</b></div>
+          <div class="hud-item hearts"><span>Hati</span><b id="hudHearts">♥♥♥♥♥</b></div>
+          <button id="pauseBtn" class="btn btn-small">Ⅱ Jeda</button>
+        </div>
+
+        <div class="energy-row">
+          <span>Tenaga Sejarah</span>
+          <div class="energy-track"><span id="energyBar"></span></div>
+          <b id="energyText">0%</b>
+        </div>
+
+        <div class="game-layout">
+          <aside class="fact-panel">
+            <img src="assets/quillo-happy.png" alt="Quillo" />
+            <h3 id="factTitle">Tip Quillo</h3>
+            <p id="factText">Tekan jubin apabila ia sampai ke zon sasaran.</p>
+            <div id="milestoneProgress" class="mini-progress">Pusingan 1 / 3</div>
+          </aside>
+
+          <div class="board-wrap">
+            <div id="countdown" class="countdown"></div>
+            <div id="judgeText" class="judge-text" aria-live="polite"></div>
+            <div id="gameBoard" class="game-board" aria-label="Papan permainan piano">
+              <div class="lane" data-lane="0"></div>
+              <div class="lane" data-lane="1"></div>
+              <div class="lane" data-lane="2"></div>
+              <div class="lane" data-lane="3"></div>
+              <div class="hit-line"></div>
+            </div>
+            <div class="piano-keys">
+              <button class="piano-key" data-lane="0"><span>D</span></button>
+              <button class="piano-key" data-lane="1"><span>F</span></button>
+              <button class="piano-key" data-lane="2"><span>J</span></button>
+              <button class="piano-key" data-lane="3"><span>K</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quizScreen" class="screen center-screen">
+        <div class="panel quiz-panel">
+          <div class="quiz-top">
+            <div>
+              <span class="eyebrow">Cabaran Sejarah</span>
+              <h1 id="quizQuestion">Soalan</h1>
+            </div>
+            <img src="assets/quillo-inspired.png" alt="Quillo memberi soalan" />
+          </div>
+          <div id="quizOptions" class="quiz-options"></div>
+          <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+          <button id="nextQuizBtn" class="btn btn-primary hidden">Teruskan Melodi</button>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="screen center-screen">
+        <div class="panel result-panel">
+          <div class="confetti-holder" aria-hidden="true"></div>
+          <img class="result-mascot" src="assets/quillo-happy.png" alt="Quillo meraikan kejayaan" />
+          <span class="eyebrow">Tahap Selesai</span>
+          <h1 id="resultTitle">Syabas!</h1>
+          <div id="stars" class="stars">☆ ☆ ☆</div>
+          <div class="result-grid">
+            <div><span>Skor</span><b id="resultScore">0</b></div>
+            <div><span>Ketepatan</span><b id="resultAccuracy">0%</b></div>
+            <div><span>Kombo Tertinggi</span><b id="resultCombo">0</b></div>
+            <div><span>Kuiz Betul</span><b id="resultQuiz">0/0</b></div>
+          </div>
+          <div id="rewardCard" class="reward-card"></div>
+          <div class="menu-actions">
+            <button id="replayBtn" class="btn btn-secondary">Main Semula</button>
+            <button id="nextLevelBtn" class="btn btn-primary">Tahap Seterusnya</button>
+            <button id="backMapBtn" class="btn btn-secondary">Peta Tahap</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="collectionScreen" class="screen">
+        <div class="section-heading">
+          <div><span class="eyebrow">Ulang Kaji</span><h1>Koleksi Sejarah</h1></div>
+          <button id="collectionBackBtn" class="btn btn-secondary">Kembali</button>
+        </div>
+        <div id="collectionGrid" class="collection-grid"></div>
+      </section>
+    </main>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h2 id="modalTitle">Jeda</h2>
+        <p id="modalText">Permainan dijeda.</p>
+        <div id="modalActions" class="menu-actions"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
